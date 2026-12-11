@@ -1,5 +1,5 @@
 {
-    "id": "networkIndicator",
+    "id": "dmsNetmon",
     "name": "Network Indicator",
     "description": "Real-time network speed monitor for DankBar: upload and download speeds, live speed graph, daily usage history per network, and connectivity status. Optional dms-netd Rust service for accurate accounting.",
     "version": "2.0.0",

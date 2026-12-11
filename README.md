@@ -31,7 +31,7 @@ dms restart
 
 Then open **DMS Settings → Plugins → Scan for Plugins**, enable **Network Indicator**, and add it to your DankBar.
 
-The plugin id stays `networkIndicator`, so existing bar layouts and settings keep working.
+The plugin id is `dmsNetmon`. Earlier builds used `networkIndicator`, which clashes with another plugin in the registry; see the migration note below.
 
 ## 🦀 dms-netd (optional, recommended)
 
@@ -88,3 +88,13 @@ It automatically finds your active network interface by reading the kernel routi
 ## 📄 License
 
 MIT
+
+## Migrating from `networkIndicator`
+
+Earlier versions of this widget used the id `networkIndicator`. To move over, rename the entries in your DMS config:
+
+```sh
+sed -i 's/"networkIndicator"/"dmsNetmon"/' ~/.config/dms/settings.json ~/.config/dms/plugin_settings.json
+ln -sfn "$PWD" ~/.config/dms/plugins/dmsNetmon && rm -f ~/.config/dms/plugins/networkIndicator
+dms restart
+```

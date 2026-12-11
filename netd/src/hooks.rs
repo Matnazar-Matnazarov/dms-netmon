@@ -56,7 +56,7 @@ pub fn read_daily_limit_bytes() -> u64 {
     let path = config_home().join("dms/plugin_settings.json");
     let Ok(text) = fs::read_to_string(path) else { return 0 };
     let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { return 0 };
-    let gb = v["networkIndicator"]["dailyLimitGb"].as_f64().unwrap_or(0.0);
+    let gb = v["dmsNetmon"]["dailyLimitGb"].as_f64().unwrap_or(0.0);
     if gb > 0.0 {
         (gb * 1024.0 * 1024.0 * 1024.0) as u64
     } else {

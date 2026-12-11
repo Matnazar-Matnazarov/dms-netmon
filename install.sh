@@ -6,7 +6,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 bin_dir="${HOME}/.local/bin"
 unit_dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
-plugin_state="${XDG_STATE_HOME:-$HOME/.local/state}/dms/plugins/networkIndicator_state.json"
+plugin_state="${XDG_STATE_HOME:-$HOME/.local/state}/dms/plugins/networkIndicator_state.json"   # state written by earlier versions
 usage_file="${XDG_DATA_HOME:-$HOME/.local/share}/dms-netd/usage.json"
 
 command -v cargo >/dev/null || { echo "cargo not found: install rustup or the rust package" >&2; exit 1; }

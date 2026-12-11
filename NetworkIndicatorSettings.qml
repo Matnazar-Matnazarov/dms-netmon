@@ -8,7 +8,7 @@ import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
-    pluginId: "networkIndicator"
+    pluginId: "dmsNetmon"
 
     property var interfaceOptions: ["Auto-detect"]
     property var interfaceValues: ["auto"]
