@@ -29,7 +29,7 @@ cd ~/.config/DankMaterialShell/plugins/dms-netmon && ./install.sh   # optional: 
 dms restart
 ```
 
-Then open **DMS Settings → Plugins → Scan for Plugins**, enable **Network Indicator**, and add it to your DankBar.
+Then open **DMS Settings → Plugins → Scan for Plugins**, enable **Netmon**, and add it to your DankBar.
 
 The plugin id is `dmsNetmon`. Earlier builds used `networkIndicator`, which clashes with another plugin in the registry; see the migration note below.
 
