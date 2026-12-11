@@ -1,0 +1,16 @@
+[Unit]
+Description=Network usage daemon for the DMS Network Indicator plugin
+Documentation=https://github.com/Matnazar-Matnazarov/dms-netmon
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/dms-netd
+Restart=on-failure
+RestartSec=3
+# Created and removed by systemd: $XDG_RUNTIME_DIR/dms-netd
+RuntimeDirectory=dms-netd
+Nice=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

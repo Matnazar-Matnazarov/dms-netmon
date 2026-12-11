@@ -1,0 +1,11 @@
+#!/bin/sh
+# Example data-saver hook: runs once when today's traffic reaches the daily limit.
+# Install: cp limit-100 ~/.config/dms-netd/hooks/ && chmod +x ~/.config/dms-netd/hooks/limit-100
+# Available: $DMS_NETD_DATE $DMS_NETD_USED_BYTES $DMS_NETD_LIMIT_BYTES $DMS_NETD_NETWORK
+
+# Pause background traffic you can live without today (edit to taste):
+systemctl --user stop syncthing.service 2>/dev/null
+pkill -STOP -x dropbox 2>/dev/null
+
+notify-send -a "dms-netd" -u critical -i network-transmit-receive \
+  "Data saver on" "Daily limit reached on ${DMS_NETD_NETWORK:-this network}. Background sync paused until tomorrow."

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Example: undo the data-saver pauses at the start of a new day.
+systemctl --user start syncthing.service 2>/dev/null
+pkill -CONT -x dropbox 2>/dev/null
