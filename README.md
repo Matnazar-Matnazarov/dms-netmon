@@ -21,33 +21,17 @@ A real time network speed and data usage monitor plugin for [DankMaterialShell](
 
 ## 📦 Installation
 
-### Option 1: DMS Plugin Manager (recommended)
-
-1. Open **DMS Settings** → **Plugins**
-2. Click **Browse** and search for **Network Indicator**
-3. Click **Install**, then restart: `dms restart`
-
-### Option 2: DMS CLI
+### Install
 
 ```bash
-dms plugins install network-indicator
+git clone https://github.com/Matnazar-Matnazarov/dms-netmon.git ~/.config/DankMaterialShell/plugins/dms-netmon
+cd ~/.config/DankMaterialShell/plugins/dms-netmon && ./install.sh   # optional: builds and starts dms-netd
 dms restart
 ```
 
-### Option 3: Manual (git clone)
+Then open **DMS Settings → Plugins → Scan for Plugins**, enable **Network Indicator**, and add it to your DankBar.
 
-```bash
-cd ~/.config/DankMaterialShell/plugins
-git clone https://github.com/Matnazar-Matnazarov/dms-netmon.git "Network Indicator"
-dms restart
-```
-
-### After installing
-
-1. Open **DMS Settings → Plugins** and click **Scan for Plugins**
-2. Toggle **Network Indicator** on
-3. Add it to your **DankBar** widget list
-4. Restart: `dms restart`
+The plugin id stays `networkIndicator`, so existing bar layouts and settings keep working.
 
 ## 🦀 dms-netd (optional, recommended)
 
