@@ -2,8 +2,6 @@
 
 > A network speed and data-usage widget for [DankMaterialShell](https://danklinux.com/docs/dankmaterialshell/overview), with **dms-netd**, a small Rust daemon that does the accounting. The widget started from the MIT-licensed [gemb0-0/Network-Indicator](https://github.com/gemb0-0/Network-Indicator) and has since been reworked here as an independent project.
 
-A real time network speed and data usage monitor plugin for [DankMaterialShell](https://danklinux.com/docs/dankmaterialshell/overview). It internet speed directly in your DankBar, and automatically tracks your daily data usage!
-
 ![Popout with 30-day history](docs/popout-history.png)
 
 ## ✨ Features
@@ -16,7 +14,7 @@ A real time network speed and data usage monitor plugin for [DankMaterialShell](
 - 🔎 **Per-day split:** hover a day in the history to see download and upload separately.
 - 🔔 **Daily data limit:** desktop notifications at 80% and 100% of a daily budget you set.
 - 🧱 **Steady bar:** speeds use tabular digits and a fixed width, so the bar does not shift as numbers change.
-- 🦀 **dms-netd service (optional):** accounting in a tiny Rust daemon (≈2.5 MB RAM): keeps counting while the shell restarts, and survives daemon restarts within a boot.
+- 🦀 **dms-netd service (optional):** accounting in a tiny Rust daemon (about 3 MB of RAM): keeps counting while the shell restarts, and survives daemon restarts within a boot.
 - ⚙️ **Highly configurable:** Pin specific network interfaces, combine or separate speed readouts, and adjust units & polling rates.
 
 ## 📦 Installation
@@ -24,8 +22,8 @@ A real time network speed and data usage monitor plugin for [DankMaterialShell](
 ### Install
 
 ```bash
-git clone https://github.com/Matnazar-Matnazarov/dms-netmon.git ~/.config/DankMaterialShell/plugins/dms-netmon
-cd ~/.config/DankMaterialShell/plugins/dms-netmon && ./install.sh   # optional: builds and starts dms-netd
+git clone https://github.com/Matnazar-Matnazarov/dms-netmon.git ~/.config/dms/plugins/dmsNetmon
+~/.config/dms/plugins/dmsNetmon/install.sh   # optional: builds and starts dms-netd
 dms restart
 ```
 
@@ -52,7 +50,7 @@ It also counts **TCP traffic per application** without root (kernel `sock_diag` 
 
 **Hooks (data saver):** executables in `~/.config/dms-netd/hooks/` run on events: `limit-80`, `limit-100` (the plugin's Daily Data Limit) and `new-day`, with `DMS_NETD_*` variables. See `netd/hooks-examples/` for a data-saver that pauses background sync at the limit and resumes it the next day.
 
-Cost: about 3 MB of RAM and under 0.5% of one CPU core.
+Cost: about 3 MB of RAM and under 0.5% of one CPU core. It needs `cargo` to build.
 
 Options: `dms-netd --help` (`--interval-ms`, `--iface`, `--keep-days`, `--import`, `--print`).
 Stop it any time: `systemctl --user disable --now dms-netd`.
